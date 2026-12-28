@@ -32,9 +32,35 @@ int trois_plus_grandes(int *valeurs, int taille, int *plus_grandes) {
     return 0;
 }
 
-int n_plus_grande_valeur(int *valeurs, int taille,
-                         int nombre, int *plus_grandes)
-{
+int n_plus_grande_valeur(int *valeurs, int taille, int nombre, int *plus_grandes) {
+
+    int actuel, temp;
+
+    if (valeurs == NULL || taille <= 0 || nombre <= 0 || nombre > taille || plus_grandes == NULL) return -1;
+
+    for (int i = 0; i < nombre; i++) {
+
+        plus_grandes[i] = INT_MIN;
+    }
+
+    for (int j = 0; j < taille; j++) {
+
+        actuel = valeurs[j];
+
+        for (int k = 0; k < nombre; k++) {
+
+            if (actuel > plus_grandes [k]) {
+
+                for (int l = nombre - 1; l > k; l--) {
+                    plus_grandes[l] = plus_grandes[l - 1];
+                }
+                
+                plus_grandes[k] = actuel;
+                break; 
+            }
+        }
+    }
+
     return 0;
 }
 

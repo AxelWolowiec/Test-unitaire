@@ -37,6 +37,27 @@ static void test_trois_plus_grandes(void)
     }
 }
 
+static void test_n_plus_grande_valeur(void)
+{
+    /* arrange : preparer les entrees */
+    int valeurs[] = {12, -4, 45, 7, 89, 23, 89, 3, -150, 30};
+    int taille = 10;
+    int nombre = 5;
+    int plus_grandes[nombre];
+
+    int attendu[5] = {89, 89, 45, 30, 23};
+
+    /* act : appeler l'unite */
+    int resultat = n_plus_grande_valeur(valeurs, taille, nombre, plus_grandes);
+
+    /* assert : l'oracle */
+    CU_ASSERT_EQUAL(resultat, 0);
+
+    for (int i = 0; i < nombre; i++) {
+        CU_ASSERT_EQUAL(plus_grandes[i], attendu[i]);
+    }
+}
+
 int main(void)
 {
     CU_pSuite suite;
@@ -54,6 +75,11 @@ int main(void)
     if (suite == NULL)
         return 1;
     CU_add_test(suite, "modele AAA", test_trois_plus_grandes);
+
+    suite = CU_add_suite("n_plus_grandes_valeurs", NULL, NULL);
+    if (suite == NULL)
+        return 1;
+    CU_add_test(suite, "modele AAA", test_n_plus_grande_valeur);
 
     CU_basic_set_mode(CU_BRM_VERBOSE);
     CU_basic_run_tests();
