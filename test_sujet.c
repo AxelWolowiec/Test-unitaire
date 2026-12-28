@@ -3,6 +3,7 @@
 
 #include "add_int.h"
 #include "fonctions.h"
+#include "math.h"
 
 static void test_add_int(void)
 {
@@ -58,6 +59,33 @@ static void test_n_plus_grande_valeur(void)
     }
 }
 
+static void test_est_premier(void)
+{
+    
+    int index = 0;
+
+    int premiers[25] = {
+        2, 3, 5, 7, 11, 13, 17, 19, 23, 29,
+        31, 37, 41, 43, 47, 53, 59, 61, 67, 71,
+        73, 79, 83, 89, 97
+    };
+
+    // On test les nombre premiers de 0 à 100
+    for (int j = 0; j < 100; j++) {
+
+        int attendu = premiers[index];
+        int resultat = est_premier(j);
+
+        if (j == attendu) {
+            CU_ASSERT_EQUAL(resultat, 1);
+            index++;
+        } else {
+            CU_ASSERT_EQUAL(resultat, 0);
+        }
+    }
+
+}
+
 int main(void)
 {
     CU_pSuite suite;
@@ -80,6 +108,11 @@ int main(void)
     if (suite == NULL)
         return 1;
     CU_add_test(suite, "modele AAA", test_n_plus_grande_valeur);
+
+    suite = CU_add_suite("est_premier", NULL, NULL);
+    if (suite == NULL)
+        return 1;
+    CU_add_test(suite, "premier", test_est_premier);
 
     CU_basic_set_mode(CU_BRM_VERBOSE);
     CU_basic_run_tests();

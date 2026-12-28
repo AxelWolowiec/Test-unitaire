@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -g -I.
-LDLIBS = -lcunit
+LDLIBS = -lcunit -lm
 
 SRC = fonctions.c add_int.c
 TEST = test_sujet.c

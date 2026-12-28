@@ -1,6 +1,7 @@
 #include "fonctions.h"
 #include <stdlib.h>
 #include <limits.h>
+#include <math.h>
 
 int trois_plus_grandes(int *valeurs, int taille, int *plus_grandes) {
 
@@ -66,7 +67,19 @@ int n_plus_grande_valeur(int *valeurs, int taille, int nombre, int *plus_grandes
 
 int est_premier(int n)
 {
-    return 0;
+
+    if (n < 2) return 0;
+    if (n == 2) return 1;
+    if (n%2 == 0) return 0;
+
+    int limite = floor((int)sqrt(n));
+
+    for (int d = 3; d <= limite; d += 2) {
+
+        if (n%d == 0) return 0;
+    }
+
+    return 1;
 }
 
 int premier_le_plus_proche(int n)
