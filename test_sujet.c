@@ -2,6 +2,7 @@
 #include <CUnit/CUnit.h>
 
 #include "add_int.h"
+#include "fonctions.h"
 
 static void test_add_int(void)
 {
@@ -16,14 +17,24 @@ static void test_add_int(void)
     CU_ASSERT_EQUAL(resultat, 5);
 }
 
-static void test_a_completer(void)
+static void test_trois_plus_grandes(void)
 {
     /* arrange : preparer les entrees */
+    int valeurs[] = {12, -4, 45, 7, 89, 23, 89, 3, -150, 30};
+    int taille = 10;
+    int plus_grandes[3];
+
+    int attendu[3] = {89, 89, 45};
 
     /* act : appeler l'unite */
+    int resultat = trois_plus_grandes(valeurs, taille, plus_grandes);
 
     /* assert : l'oracle */
-    CU_ASSERT_EQUAL(0, 0);
+    CU_ASSERT_EQUAL(resultat, 0);
+
+    for (int i = 0; i < 3; i++) {
+        CU_ASSERT_EQUAL(plus_grandes[i], attendu[i]);
+    }
 }
 
 int main(void)
@@ -39,10 +50,10 @@ int main(void)
         return 1;
     CU_add_test(suite, "addition", test_add_int);
 
-    suite = CU_add_suite("a_completer", NULL, NULL);
+    suite = CU_add_suite("trois_plus_grandes", NULL, NULL);
     if (suite == NULL)
         return 1;
-    CU_add_test(suite, "modele AAA", test_a_completer);
+    CU_add_test(suite, "modele AAA", test_trois_plus_grandes);
 
     CU_basic_set_mode(CU_BRM_VERBOSE);
     CU_basic_run_tests();
