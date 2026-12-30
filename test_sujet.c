@@ -36,6 +36,16 @@ static void test_trois_plus_grandes(void)
     for (int i = 0; i < 3; i++) {
         CU_ASSERT_EQUAL(plus_grandes[i], attendu[i]);
     }
+
+    // Tests erreurs
+    resultat = trois_plus_grandes(NULL, taille, plus_grandes);
+    CU_ASSERT_EQUAL(resultat, -1);
+
+    resultat = trois_plus_grandes(valeurs, taille, NULL);
+    CU_ASSERT_EQUAL(resultat, -1);
+
+    resultat = trois_plus_grandes(valeurs, -1, plus_grandes);
+    CU_ASSERT_EQUAL(resultat, -1);
 }
 
 static void test_n_plus_grande_valeur(void)
@@ -57,6 +67,22 @@ static void test_n_plus_grande_valeur(void)
     for (int i = 0; i < nombre; i++) {
         CU_ASSERT_EQUAL(plus_grandes[i], attendu[i]);
     }
+
+    // Tests erreurs
+    resultat = n_plus_grande_valeur(NULL, taille, nombre, plus_grandes);
+    CU_ASSERT_EQUAL(resultat, -1);
+
+    resultat = n_plus_grande_valeur(valeurs, taille, nombre, NULL);
+    CU_ASSERT_EQUAL(resultat, -1);
+
+    resultat = n_plus_grande_valeur(valeurs, -1, nombre, plus_grandes);
+    CU_ASSERT_EQUAL(resultat, -1);
+
+    resultat = n_plus_grande_valeur(valeurs, taille, -1, plus_grandes);
+    CU_ASSERT_EQUAL(resultat, -1);
+
+    resultat = n_plus_grande_valeur(valeurs, taille, 15, plus_grandes);
+    CU_ASSERT_EQUAL(resultat, -1);
 }
 
 static void test_est_premier(void)
@@ -83,13 +109,12 @@ static void test_est_premier(void)
             CU_ASSERT_EQUAL(resultat, 0);
         }
     }
-
 }
 
 static void test_premier_le_plus_proche(void) {
 
-    int n[4] = {26, 25, 27, 29};
-    int attendu[4] = {23, 23, 29, 29};
+    int n[5] = {26, 25, 27, 29, -100};
+    int attendu[5] = {23, 23, 29, 29, 2};
     int plus_proche;
 
     // Tests effectués dans l'ordre du tableau :
@@ -98,12 +123,35 @@ static void test_premier_le_plus_proche(void) {
     //      Test 2 : plus_proche est plus petit
     //      Test 3 : plus_proche est plus grand
     //      Test 4 : le nombre testé est premier
+    //      Test 5 : nombre négatif
 
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 5; i++) {
 
         plus_proche = premier_le_plus_proche(n[i]);
         CU_ASSERT_EQUAL(plus_proche, attendu[i]);
     }
+}
+
+static void test_est_suite_arithmetique(void) {
+
+    int resultat;
+    int is_arithmetic[10] = {2, 4, 6, 8, 10, 12, 14, 16, 18, 20};
+    int not_arithmetic[10] = {2, 4, 6, 7, 9, 11, 13, 15, 17, 19};
+
+    // Test erreurs
+    resultat = est_suite_arithmetique(NULL, 10);
+    CU_ASSERT_EQUAL(resultat, -1);
+
+    resultat = est_suite_arithmetique(is_arithmetic, -10);
+    CU_ASSERT_EQUAL(resultat, -1);
+
+    // Test suite arithmétique
+    resultat = est_suite_arithmetique(is_arithmetic, 10);
+    CU_ASSERT_EQUAL(resultat, 0);
+
+    // Test suite non-arithmétique
+    resultat = est_suite_arithmetique(not_arithmetic, 10);
+    CU_ASSERT_EQUAL(resultat, 1);
 }
 
 int main(void)
@@ -138,6 +186,11 @@ int main(void)
     if (suite == NULL)
         return 1;
     CU_add_test(suite, "premier plus proche", test_premier_le_plus_proche);
+
+    suite = CU_add_suite("est_suite_arithmetique", NULL, NULL);
+    if (suite == NULL)
+        return 1;
+    CU_add_test(suite, "Arithmetique", test_est_suite_arithmetique);
 
     CU_basic_set_mode(CU_BRM_VERBOSE);
     CU_basic_run_tests();

@@ -88,29 +88,51 @@ int premier_le_plus_proche(int n) {
 
     int n_plus = n;
     int n_moins = n;
+    int diff_plus, diff_moins;
 
     // Test en incrémentant
     while (est_premier(n_plus) != 1) {
         n_plus++; 
     }
+    diff_plus = n_plus - n;
 
     // Test en décrémentant
-    while (est_premier(n_moins) != 1) {
-        n_moins--;
+    if (n >= 2) {
+
+        while (est_premier(n_moins) != 1) {
+            n_moins--;
+        }
+
+        diff_moins = n - n_moins;
     }
 
-    // Calcul de l'écart par rapport à n
-    n_plus -= n;
-    n_moins = n - n_moins;
-
-
-    if (n_plus == n_moins) return (n - n_moins);
-    else if(n_plus > n_moins) return (n - n_moins);
-    else return (n + n_plus);
+    if ((diff_plus == diff_moins) && (n >= 2)) return (n_moins);
+    else if((diff_plus > diff_moins) && (n >= 2)) return (n_moins);
+    else return (n_plus);
 }
 
-int est_suite_arithmetique(int *valeurs, int taille)
-{
+int est_suite_arithmetique(int *valeurs, int taille) {
+
+    if (valeurs == NULL || taille <= 0) return -1;
+
+    int current, last;
+    int diff = 0, last_diff = 0;
+
+    for (int i = 0; i < taille; i++) {
+
+        current = valeurs[i];
+
+        if (i > 0) {
+
+            last = valeurs[i - 1];
+            last_diff = diff;
+            diff = (int)fabs((double)current - (double)last);
+
+            if (last_diff > 0 && last_diff != diff) return 1;
+        }
+    }
+
+    // Si on arrive ici, la suite est arithmétique
     return 0;
 }
 
