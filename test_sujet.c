@@ -154,6 +154,39 @@ static void test_est_suite_arithmetique(void) {
     CU_ASSERT_EQUAL(resultat, 1);
 }
 
+static void test_est_suite_arithmetique_raison(void) {
+
+    int resultat;
+    int raison;
+    int arithmetic_2[10] = {2, 4, 6, 8, 10, 12, 14, 16, 18, 20};
+    int arithmetic_3[10] = {2, 5, 8, 11, 14, 17, 20, 23, 26, 29};
+    int not_arithmetic[10] = {2, 4, 6, 7, 9, 11, 13, 15, 17, 19};
+
+    // Test erreurs
+    resultat = est_suite_arithmetique_raison(NULL, 10, &raison);
+    CU_ASSERT_EQUAL(resultat, -1);
+
+    resultat = est_suite_arithmetique_raison(arithmetic_2, 10, NULL);
+    CU_ASSERT_EQUAL(resultat, -1);
+
+    resultat = est_suite_arithmetique_raison(arithmetic_2, -10, &raison);
+    CU_ASSERT_EQUAL(resultat, -1);
+
+    // Test suite arithmétique raison 2
+    resultat = est_suite_arithmetique_raison(arithmetic_2, 10, &raison);
+    CU_ASSERT_EQUAL(resultat, 0);
+    CU_ASSERT_EQUAL(raison, 2);
+
+    // Test suite arithmétique raison 3
+    resultat = est_suite_arithmetique_raison(arithmetic_3, 10, &raison);
+    CU_ASSERT_EQUAL(resultat, 0);
+    CU_ASSERT_EQUAL(raison, 3);
+
+    // Test suite non-arithmétique
+    resultat = est_suite_arithmetique_raison(not_arithmetic, 10, &raison);
+    CU_ASSERT_EQUAL(resultat, 1);
+}
+
 int main(void)
 {
     CU_pSuite suite;
@@ -191,6 +224,11 @@ int main(void)
     if (suite == NULL)
         return 1;
     CU_add_test(suite, "Arithmetique", test_est_suite_arithmetique);
+
+    suite = CU_add_suite("est_suite_arithmetique_raison", NULL, NULL);
+    if (suite == NULL)
+        return 1;
+    CU_add_test(suite, "Arithmetique raison", test_est_suite_arithmetique_raison);
 
     CU_basic_set_mode(CU_BRM_VERBOSE);
     CU_basic_run_tests();

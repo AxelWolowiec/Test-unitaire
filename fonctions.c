@@ -138,5 +138,27 @@ int est_suite_arithmetique(int *valeurs, int taille) {
 
 int est_suite_arithmetique_raison(int *valeurs, int taille, int *raison)
 {
+    if (valeurs == NULL || taille <= 0 || raison == NULL) return -1;
+
+    int current, last;
+    int diff = 0, last_diff = 0;
+
+    for (int i = 0; i < taille; i++) {
+
+        current = valeurs[i];
+
+        if (i > 0) {
+
+            last = valeurs[i - 1];
+            last_diff = diff;
+            diff = (int)fabs((double)current - (double)last);
+
+            if (last_diff > 0 && last_diff != diff) return 1;
+        }
+    }
+
+    *raison = diff;
+
+    // Si on arrive ici, la suite est arithmétique
     return 0;
 }
