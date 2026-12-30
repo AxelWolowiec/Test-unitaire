@@ -35,7 +35,7 @@ int trois_plus_grandes(int *valeurs, int taille, int *plus_grandes) {
 
 int n_plus_grande_valeur(int *valeurs, int taille, int nombre, int *plus_grandes) {
 
-    int actuel, temp;
+    int actuel;
 
     if (valeurs == NULL || taille <= 0 || nombre <= 0 || nombre > taille || plus_grandes == NULL) return -1;
 
@@ -65,8 +65,7 @@ int n_plus_grande_valeur(int *valeurs, int taille, int nombre, int *plus_grandes
     return 0;
 }
 
-int est_premier(int n)
-{
+int est_premier(int n) {
 
     if (n < 2) return 0;
     if (n == 2) return 1;
@@ -82,9 +81,32 @@ int est_premier(int n)
     return 1;
 }
 
-int premier_le_plus_proche(int n)
-{
-    return 0;
+// =================================================================================================
+// En cas d'équidistance entre deux nombres premiers, la fonction renvoi le plus petit des deux
+// =================================================================================================
+int premier_le_plus_proche(int n) {
+
+    int n_plus = n;
+    int n_moins = n;
+
+    // Test en incrémentant
+    while (est_premier(n_plus) != 1) {
+        n_plus++; 
+    }
+
+    // Test en décrémentant
+    while (est_premier(n_moins) != 1) {
+        n_moins--;
+    }
+
+    // Calcul de l'écart par rapport à n
+    n_plus -= n;
+    n_moins = n - n_moins;
+
+
+    if (n_plus == n_moins) return (n - n_moins);
+    else if(n_plus > n_moins) return (n - n_moins);
+    else return (n + n_plus);
 }
 
 int est_suite_arithmetique(int *valeurs, int taille)

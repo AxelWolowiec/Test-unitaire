@@ -86,6 +86,26 @@ static void test_est_premier(void)
 
 }
 
+static void test_premier_le_plus_proche(void) {
+
+    int n[4] = {26, 25, 27, 29};
+    int attendu[4] = {23, 23, 29, 29};
+    int plus_proche;
+
+    // Tests effectués dans l'ordre du tableau :
+    //
+    //      Test 1 : équidistance (doit renvoyer le plus petit)
+    //      Test 2 : plus_proche est plus petit
+    //      Test 3 : plus_proche est plus grand
+    //      Test 4 : le nombre testé est premier
+
+    for (int i = 0; i < 4; i++) {
+
+        plus_proche = premier_le_plus_proche(n[i]);
+        CU_ASSERT_EQUAL(plus_proche, attendu[i]);
+    }
+}
+
 int main(void)
 {
     CU_pSuite suite;
@@ -113,6 +133,11 @@ int main(void)
     if (suite == NULL)
         return 1;
     CU_add_test(suite, "premier", test_est_premier);
+
+    suite = CU_add_suite("premier_le_plus_proche", NULL, NULL);
+    if (suite == NULL)
+        return 1;
+    CU_add_test(suite, "premier plus proche", test_premier_le_plus_proche);
 
     CU_basic_set_mode(CU_BRM_VERBOSE);
     CU_basic_run_tests();
